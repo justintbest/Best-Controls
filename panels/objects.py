@@ -13,7 +13,6 @@ class VIEW3D_PT_best_objects(bpy.types.Panel):
         layout.operator("object.flip_x")
         layout.operator("object.flip_camera_x")
         layout.operator("view3d.camera_to_view", text="Align Camera to View")
-        layout.operator("object.gp_to_mesh")
         layout.operator("object.uv_active_quads")
         layout.operator("object.uv_active_quads_full")
 

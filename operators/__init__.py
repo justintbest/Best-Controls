@@ -12,7 +12,6 @@ from .cleanup import BEST_OT_remap_duplicates, OBJECT_OT_make_single_user_quick
 from .object_utils import (
     OBJECT_OT_flip_x,
     OBJECT_OT_flip_camera_x,
-    OBJECT_OT_gp_to_mesh,
     OBJECT_OT_add_decimate_modifier,
 )
 from .primitives import (
