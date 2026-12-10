@@ -41,6 +41,7 @@ from .panels import (
     VIEW3D_PT_best_objects,
     VIEW3D_PT_best_primitives,
     VIEW3D_PT_best_assets,
+    VIEW3D_PT_best_controls_tab_anchor,
 )
 from .preferences import (
     BestControlsAssetEntry,
@@ -80,6 +81,7 @@ classes = (
     VIEW3D_PT_best_objects,
     VIEW3D_PT_best_primitives,
     VIEW3D_PT_best_assets,
+    VIEW3D_PT_best_controls_tab_anchor,
     BestControlsAssetEntry,
     BEST_UL_asset_entries,
     BEST_OT_add_asset_entry,

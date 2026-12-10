@@ -74,11 +74,25 @@ class BEST_OT_move_asset_entry(bpy.types.Operator):
         return {'FINISHED'}
 
 
+def _redraw_3d_views(self, context):
+    for window in context.window_manager.windows:
+        for area in window.screen.areas:
+            if area.type == 'VIEW_3D':
+                area.tag_redraw()
+
+
 class BestControlsPreferences(bpy.types.AddonPreferences):
     bl_idname = __package__
 
     asset_entries: bpy.props.CollectionProperty(type=BestControlsAssetEntry)
     active_asset_index: bpy.props.IntProperty()
+    keep_tab_on_top: bpy.props.BoolProperty(
+        name="Keep Best Controls tab at the top of the sidebar",
+        description="Show the Best Controls tab above all other tabs in the 3D View sidebar, "
+                    "however late Blender loads this add-on",
+        default=True,
+        update=_redraw_3d_views,
+    )
 
     def draw(self, context):
         layout = self.layout
@@ -97,6 +111,10 @@ class BestControlsPreferences(bpy.types.AddonPreferences):
         col.separator()
         col.operator("best.move_asset_entry", text="", icon='TRIA_UP').direction = 'UP'
         col.operator("best.move_asset_entry", text="", icon='TRIA_DOWN').direction = 'DOWN'
+
+        layout.separator()
+        layout.label(text="Sidebar")
+        layout.prop(self, "keep_tab_on_top")
 
 
 def get_prefs(context):
