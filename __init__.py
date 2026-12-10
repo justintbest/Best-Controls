@@ -2,7 +2,7 @@ bl_info = {
     "name": "Best Controls",
     "author": "Justin Best",
     "version": (1, 0),
-    "blender": (3, 0, 0),
+    "blender": (4, 3, 0),
     "location": "View3D > Sidebar > Best Controls",
     "description": "Best Controls panel: transforms, mesh tools, cleanup, and collections",
     "category": "3D View",

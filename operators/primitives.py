@@ -118,24 +118,14 @@ class OBJECT_OT_add_gp_stroke(bpy.types.Operator):
         layer = gp_data.layers.new("Layer")
         frame = layer.frames.new(context.scene.frame_current)
 
-        if bpy.app.version >= (4, 3, 0):
-            # GP v3 API (Blender 4.3+)
-            drawing = frame.drawing
-            drawing.add_strokes([2])
-            stroke = drawing.strokes[0]
-            stroke.material_index = 0
-            stroke.points[0].position = (-1.0, 0.0, 0.0)
-            stroke.points[0].radius = self.thickness
-            stroke.points[1].position = (1.0, 0.0, 0.0)
-            stroke.points[1].radius = self.thickness
-        else:
-            # GP v2 API (Blender < 4.3)
-            stroke = frame.strokes.new()
-            stroke.display_mode = '3DSPACE'
-            stroke.line_width = self.thickness
-            stroke.points.add(count=2)
-            stroke.points[0].co = (-1.0, 0.0, 0.0)
-            stroke.points[1].co = (1.0, 0.0, 0.0)
+        drawing = frame.drawing
+        drawing.add_strokes([2])
+        stroke = drawing.strokes[0]
+        stroke.material_index = 0
+        stroke.points[0].position = (-1.0, 0.0, 0.0)
+        stroke.points[0].radius = self.thickness
+        stroke.points[1].position = (1.0, 0.0, 0.0)
+        stroke.points[1].radius = self.thickness
 
         bpy.ops.object.select_all(action='DESELECT')
         gp_obj.select_set(True)

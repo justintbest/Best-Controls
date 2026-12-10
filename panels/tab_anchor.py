@@ -4,13 +4,8 @@ from ..preferences import get_prefs
 
 
 class VIEW3D_PT_best_controls_tab_anchor(bpy.types.Panel):
-    """Invisible panel that keeps the Best Controls tab at the top of the sidebar.
-
-    Blender lists sidebar tabs in the order their panels were registered, and at startup it
-    enables add-ons in the order they were first switched on, so Best Controls often lands at
-    the bottom. Blender sorts header-less panels ahead of all others, so this empty header-less
-    panel puts the tab first without touching any other add-on.
-    """
+    """Empty, header-less panel: Blender lists header-less panels first, which puts the
+    Best Controls tab at the top of the sidebar however late this add-on loads."""
     bl_label = ""
     bl_idname = "VIEW3D_PT_best_controls_tab_anchor"
     bl_space_type = 'VIEW_3D'

@@ -41,6 +41,5 @@ class OBJECT_OT_flip_camera_x(bpy.types.Operator):
         return context.scene.camera is not None
 
     def execute(self, context):
-        cam = context.scene.camera
-        cam.scale.x *= -1
+        context.scene.camera.scale.x *= -1
         return {'FINISHED'}

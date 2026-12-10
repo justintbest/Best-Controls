@@ -15,12 +15,7 @@ class VIEW3D_PT_scene_custom_props_filtered(bpy.types.Panel):
         layout.operator("best.remap_duplicates")
         layout.separator()
 
-        props = scene.keys()
-
-        filtered_props = [
-            p for p in props
-            if p not in "_RNA_UI" and p.startswith("prop")
-        ]
+        filtered_props = [p for p in scene.keys() if p.startswith("prop")]
 
         if not filtered_props:
             layout.label(text="No matching properties")

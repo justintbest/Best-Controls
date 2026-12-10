@@ -9,16 +9,9 @@ class BEST_OT_remap_duplicates(bpy.types.Operator):
 
         def get_original(datablocks, db):
             """Return the canonical (non-duplicate) version of db, or None."""
-            if '.' not in db.name:
-                return None
-            parts = db.name.rsplit('.', 1)
-            if len(parts) != 2 or not parts[1].isdigit():
-                return None
-            base_name = parts[0]
-            if base_name not in datablocks:
-                return None
-            target = datablocks[base_name]
-            if target.library or db.library:
+            base_name, _, suffix = db.name.rpartition('.')
+            target = datablocks.get(base_name) if suffix.isdigit() else None
+            if target is None or target.library or db.library:
                 return None
             return target
 
@@ -37,17 +30,6 @@ class BEST_OT_remap_duplicates(bpy.types.Operator):
                                 obj.data.materials[i] = target
                         else:
                             slot.material = target
-            for ng in bpy.data.node_groups:
-                if ng.library:
-                    continue
-                for node in ng.nodes:
-                    if node.type == 'SET_MATERIAL' and node.inputs:
-                        mat_input = node.inputs.get('Material')
-                        if mat_input and mat_input.default_value == db:
-                            mat_input.default_value = target
-            for obj in bpy.data.objects:
-                if obj.library:
-                    continue
                 for mod in obj.modifiers:
                     if mod.type != 'NODES' or not mod.node_group:
                         continue
@@ -63,6 +45,14 @@ class BEST_OT_remap_duplicates(bpy.types.Operator):
                         identifier = socket.identifier
                         if mod.get(identifier) == db:
                             mod[identifier] = target
+            for ng in bpy.data.node_groups:
+                if ng.library:
+                    continue
+                for node in ng.nodes:
+                    if node.type == 'SET_MATERIAL':
+                        mat_input = node.inputs.get('Material')
+                        if mat_input and mat_input.default_value == db:
+                            mat_input.default_value = target
 
         # --- Pass 2: Delete duplicate materials now that all refs are gone ---
         for db in list(bpy.data.materials):
@@ -93,7 +83,7 @@ class BEST_OT_remap_duplicates(bpy.types.Operator):
             for mat in bpy.data.materials:
                 if mat.library:
                     continue
-                if mat.use_nodes and mat.node_tree:
+                if mat.node_tree:
                     if mat.node_tree.library:
                         continue
                     for node in mat.node_tree.nodes:
@@ -102,7 +92,7 @@ class BEST_OT_remap_duplicates(bpy.types.Operator):
             for world in bpy.data.worlds:
                 if world.library:
                     continue
-                if world.use_nodes and world.node_tree:
+                if world.node_tree:
                     if world.node_tree.library:
                         continue
                     for node in world.node_tree.nodes:
@@ -113,8 +103,7 @@ class BEST_OT_remap_duplicates(bpy.types.Operator):
                     continue
                 for mod in obj.modifiers:
                     if mod.type == 'NODES' and mod.node_group == db:
-                        if not mod.node_group.library:
-                            mod.node_group = target
+                        mod.node_group = target
 
         # --- Pass 4: Delete duplicate node groups now that all refs are gone ---
         for db in list(bpy.data.node_groups):
